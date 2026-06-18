@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/create_notes.css' %}">
+</head>
+<body>
+    {% block main %}
+    <h1>{{ title }}</h1>
+    <form action="" method="post">
+        {% csrf_token %}
+        <label for="title">title</label>
+        <input required type="text" name="title"
+        value="{{ note.title|default:'' }}"><br>
+
+        <label for="description">Enter description</label>
+        <input required type="text" name="description" 
+        value="{{ note.description|default:'' }}"><br>
+
+        <button type="submit">{{ title }}</button>
+    </form>
+{% endblock %}
+</body>
+</html>

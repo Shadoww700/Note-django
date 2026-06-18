@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/delete.css' %}">
+</head>
+<body>
+    {% block main %}
+    <h1>Delete note page</h1>
+
+    <form action="" method="post">
+        {% csrf_token %}
+       <p>Are you sure to delte note - "{{note.title}}" ?</p>
+        <button type="submit">Delete</button>
+    </form>
+    <p>{{ error }}</p>
+{% endblock %}
+</body>
+</html>

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/notes_list.css%' %}">
+</head>
+<body>
+    {% block main %}
+    <a href="{% url 'create_notes' %}">Create notes</a>
+    <h1>All Notes</h1>
+    {% for note in notes %}
+        <p><strong>title</strong> {{ note.title }}</p>
+        <p><strong>description</strong> {{ note.description }}</p>
+        <p><strong>created_at</strong> {{ note.created_at }}</p>
+        <p><strong>update_at</strong> {{ note.update_at }}</p>
+        <a href="{% url 'delete_notes' note.id %}">Delete notes</a>
+        <a href="{% url 'update_notes' note.id %}">Update notes</a>
+    {% empty %}
+        <p>Did not find any note for you</p>
+    {% endfor %}
+{% endblock %}
+</body>
+</html>
